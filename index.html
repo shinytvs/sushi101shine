@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Goku Game</title>
+  <style>
+    body { margin:0; overflow:hidden; background:black; }
+    #player {
+      width: 40px;
+      height: 40px;
+      background: cyan;
+      position: absolute;
+      bottom: 20px;
+      left: 180px;
+    }
+    .enemy {
+      width: 40px;
+      height: 40px;
+      background: red;
+      position: absolute;
+      top: 0;
+    }
+  </style>
+</head>
+
+<body>
+<div id="player"></div>
+
+<script>
+let player = document.getElementById("player");
+let x = 180;
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") x -= 20;
+  if (e.key === "ArrowRight") x += 20;
+  player.style.left = x + "px";
+});
+
+function spawnEnemy() {
+  let enemy = document.createElement("div");
+  enemy.classList.add("enemy");
+  enemy.style.left = Math.random()*360 + "px";
+  document.body.appendChild(enemy);
+
+  let y = 0;
+  let speed = 2 + Math.random()*3;
+
+  let fall = setInterval(() => {
+    y += speed;
+    enemy.style.top = y + "px";
+
+    if (y > window.innerHeight) {
+      enemy.remove();
+      clearInterval(fall);
+    }
+
+    let pRect = player.getBoundingClientRect();
+    let eRect = enemy.getBoundingClientRect();
+
+    if (
+      pRect.left < eRect.right &&
+      pRect.right > eRect.left &&
+      pRect.top < eRect.bottom &&
+      pRect.bottom > eRect.top
+    ) {
+      alert("Game Over 💀");
+      location.reload();
+    }
+
+  }, 20);
+}
+
+setInterval(spawnEnemy, 1000);
+</script>
+</body>
+</html>
